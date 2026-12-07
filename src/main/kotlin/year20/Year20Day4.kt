@@ -19,9 +19,9 @@ class Year20Day4 : Day<List<LineBlock>>(::toLineBlocks) {
     private fun Map<String, String>.containsAllRequiredKeys(): Boolean = this.keys.containsAll(requiredKeys)
     private fun Map<String, String>.containsValidValues(): Boolean = this.entries.all { (key, value) ->
         when (key) {
-            "byr" -> value.isNumberOfLengthAndInRange(4, 1920..2002)
-            "iyr" -> value.isNumberOfLengthAndInRange(4, 2010..2020)
-            "eyr" -> value.isNumberOfLengthAndInRange(4, 2020..2030)
+            "byr" -> value.isYearInRange(1920..2002)
+            "iyr" -> value.isYearInRange(2010..2020)
+            "eyr" -> value.isYearInRange(2020..2030)
             "hgt" -> if (value.contains("cm")) {
                 value.takeWhile { it.isDigit() }.toInt() in 150..193
             } else {
@@ -36,8 +36,8 @@ class Year20Day4 : Day<List<LineBlock>>(::toLineBlocks) {
     }
 
     private fun String.isNumberOfLength(length: Int): Boolean = this.length == length && this.all { it.isDigit() }
-    private fun String.isNumberOfLengthAndInRange(length: Int, range: IntRange): Boolean =
-        this.isNumberOfLength(length) && this.toInt() in range
+    private fun String.isYearInRange(range: IntRange): Boolean =
+        this.isNumberOfLength(4) && this.toInt() in range
 
     private val requiredKeys = setOf("byr", "iyr", "eyr", "hgt", "hcl", "ecl", "pid")
     private val validEyeColor = setOf("amb", "blu", "brn", "gry", "grn", "hzl", "oth")
