@@ -14,11 +14,11 @@ import java.nio.file.Path
 class AdventOfCode : CliktCommand() {
     private val year: Int by argument(help = "Advent of Code year")
         .int()
-        .restrictTo(2015..2025)
+        .restrictTo(2015..2026)
     private val day: Int by argument(help = "Advent of Code day")
         .int()
-        .check("day must be between 1 and 25 or between 1 and 12 for year 2025") {
-            val availableDays = if (year == 2025) {
+        .check("day must be between 1 and 25 or between 1 and 12 from 2025 on") {
+            val availableDays = if (year >= 2025) {
                 1..12
             } else {
                 1..25
