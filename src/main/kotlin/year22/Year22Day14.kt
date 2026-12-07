@@ -17,7 +17,7 @@ class Year22Day14 : Day<List<String>>(::toLines) {
 
     private fun inputToRocks(input: List<String>): MutableSet<Point> =
         input.flatMap { it.split(" -> ").zipWithNext() }
-            .map { PointRange(Point.fromString(it.first), Point.fromString(it.second)) }
+            .map { [start, end] -> PointRange(Point.fromString(start), Point.fromString(end)) }
             .flatMap { it.values }
             .toMutableSet()
 

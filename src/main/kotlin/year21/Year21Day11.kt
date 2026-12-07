@@ -28,7 +28,7 @@ class Year21Day11 : Day<List<String>>(::toLines) {
 
     private fun parseLightMap(input: List<String>): MutableMap<Point, Int> =
         input.flatMapIndexed { index, s -> s.indices.map { Point(index, it) to s[it].toString().toInt() } }
-            .associate { it.first to it.second }
+            .associate { [coordinates, value] -> coordinates to value }
             .toMutableMap()
 
     private fun simulateFlashing(lightMap: MutableMap<Point, Int>): MutableMap<Point, Int> {

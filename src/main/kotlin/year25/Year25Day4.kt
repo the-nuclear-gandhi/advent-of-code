@@ -20,7 +20,7 @@ class Year25Day4 : Day<List<String>>(::toLines) {
                     val movablePoints = this.filter { map[it.x][it.y] == '@' && isMovable(it, map) }
                         .apply {
                             sum += this.size
-                            this.forEach { map[it.x] = map[it.x].replaceRange(it.y, it.y + 1, "x") }
+                            this.forEach { (x, y) -> map[x] = map[x].replaceRange(y, y + 1, "x") }
                         }
                 } while (movablePoints.isNotEmpty())
 
@@ -28,6 +28,6 @@ class Year25Day4 : Day<List<String>>(::toLines) {
             }
 
     private fun isMovable(point: Point, map: List<String>) = point.neighbours(true)
-        .filter { it.x in map.indices && it.y in map[it.x].indices }
-        .count { map[it.x][it.y] == '@' } < 4
+        .filter { (x, y) -> x in map.indices && y in map[x].indices }
+        .count { (x, y) -> map[x][y] == '@' } < 4
 }

@@ -19,7 +19,7 @@ class Year21Day9 : Day<List<String>>(::toLines) {
 
     private fun parseHeightMap(input: List<String>): Map<Point, Int> =
         input.flatMapIndexed { index, s -> s.indices.map { Point(index, it) to s[it].toString().toInt() } }
-            .associate { it.first to it.second }
+            .associate { [coordinate, height] -> coordinate to height }
 
     private fun findLowPoints(heightMap: Map<Point, Int>): Set<Map.Entry<Point, Int>> = heightMap.filterKeys { key ->
         key.neighbours()

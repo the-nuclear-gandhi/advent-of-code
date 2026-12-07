@@ -31,7 +31,7 @@ class Year22Day12 : Day<List<String>>(::toLines) {
         while (queue.isNotEmpty()) {
             val point = queue.removeFirst()
             val accessibleNeighbors = point.neighbours()
-                .filter { it.x in heights.indices && it.y in heights[0].indices }
+                .filter { (x, y) -> x in heights.indices && y in heights[0].indices }
                 .filter { heights[point] - heights[it] < 2 }
 
             if (point != start) {

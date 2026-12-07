@@ -25,8 +25,8 @@ class Year24Day10 : Day<List<String>>(::toLines) {
                 this += current
             } else {
                 current.neighbours(false)
-                    .filter { it.x in map.indices && it.y in map[it.x].indices }
-                    .filter { map[it.x][it.y] - currentValue == 1 }
+                    .filter { (x, y) -> x in map.indices && y in map[x].indices }
+                    .filter { (x, y) -> map[x][y] - currentValue == 1 }
                     .forEach { pointsToVisit += it }
             }
         }

@@ -30,9 +30,9 @@ class Year24Day15 : Day<List<LineBlock>>(::toLineBlocks) {
                 }
 
                 targetPoints?.let {
-                    it.values.zipWithNext { previous, next ->
-                        map[previous.x][previous.y] = map[next.x][next.y]
-                        map[next.x][next.y] = '.'
+                    val _ = it.values.zipWithNext { [previousX, previousY], [nextX, nextY] ->
+                        map[previousX][previousY] = map[nextX][nextY]
+                        map[nextX][nextY] = '.'
                     }
 
                     robotPosition = nextPosition
@@ -42,7 +42,7 @@ class Year24Day15 : Day<List<LineBlock>>(::toLineBlocks) {
 
         map.flatMapIndexed { x, array ->
             array.mapIndexed { y, c -> Point(x, y).takeIf { c == 'O' } }.filterNotNull()
-        }.sumOf { it.x * 100 + it.y }
+        }.sumOf { (x, y) -> x * 100 + y }
     }
 
     private fun findRobotPosition(map: Array<CharArray>): Point = map.flatMapIndexed { x, array ->
@@ -55,7 +55,7 @@ class Year24Day15 : Day<List<LineBlock>>(::toLineBlocks) {
             endPoint = endPoint.nextInDirection(direction)
         }
 
-        return endPoint.takeIf { map[it.x][it.y] == '.' }
+        return endPoint.takeIf { (x, y) -> map[x][y] == '.' }
     }
 
     override fun part2(input: List<LineBlock>): Int = input.let { [initialMap, instructions] ->
@@ -84,9 +84,9 @@ class Year24Day15 : Day<List<LineBlock>>(::toLineBlocks) {
                 }
 
                 targetPoints?.let {
-                    it.values.zipWithNext { previous, next ->
-                        map[previous.x][previous.y] = map[next.x][next.y]
-                        map[next.x][next.y] = '.'
+                    val _ = it.values.zipWithNext { [originX, originY], [destinationX, destinationY] ->
+                        map[originX][originY] = map[destinationX][destinationY]
+                        map[destinationX][destinationY] = '.'
                     }
 
                     robotPosition = nextPosition
@@ -95,7 +95,7 @@ class Year24Day15 : Day<List<LineBlock>>(::toLineBlocks) {
 
         map.flatMapIndexed { x, array ->
             array.mapIndexed { y, c -> Point(x, y).takeIf { c == '[' } }.filterNotNull()
-        }.sumOf { it.x * 100 + it.y }
+        }.sumOf { (x, y) -> x * 100 + y }
     }
 
     private fun convertMap(initialMap: List<String>): Array<CharArray> = initialMap.map { s ->
@@ -139,10 +139,10 @@ class Year24Day15 : Day<List<LineBlock>>(::toLineBlocks) {
             }
         }
 
-        if (nextPositions.all { updatedMap[it.x][it.y] == '.' }) {
-            listOf(nextPositions[0] to boxPosition.first, nextPositions[1] to boxPosition.second).forEach {
-                updatedMap[it.first.x][it.first.y] = updatedMap[it.second.x][it.second.y]
-                updatedMap[it.second.x][it.second.y] = '.'
+        if (nextPositions.all { (x, y) -> updatedMap[x][y] == '.' }) {
+            listOf(nextPositions[0] to boxPosition.first, nextPositions[1] to boxPosition.second).forEach { [origin, destination] ->
+                updatedMap[origin.x][origin.y] = updatedMap[destination.x][destination.y]
+                updatedMap[destination.x][destination.y] = '.'
             }
         }
 

@@ -27,11 +27,11 @@ class Year22Day5 : Day<List<LineBlock>>(::toLineBlocks) {
             .flatMap {
                 it.chunked(4)
                     .mapIndexed { index, s ->
-                        index to s.firstOrNull { char -> char.isLetter() }
+                        index to s.firstOrNull(Char::isLetter)
                     }
             }
             .filter { it.second != null }
-            .forEach { state[it.first] += it.second!! }
+            .forEach { [stackIndex, letter] -> state[stackIndex] += letter!! }
 
         return state
     }

@@ -34,7 +34,7 @@ class Year23Day13 : Day<List<LineBlock>>(::toLineBlocks) {
         perfectSymmetryIndices(patterns).firstOrNull()?.second ?: 0
 
     private fun perfectSymmetryIndices(patterns: List<Pair<Int, String>>): List<Pair<Int, Int>> =
-        patterns.zipWithNext().filter { it.first.second == it.second.second }
+        patterns.zipWithNext().filter { [pattern, reflection] -> pattern.second == reflection.second }
             .map { [p1, p2] -> p1.first to p2.first }
             .filter { [left, right] ->
                 var counter = 0
@@ -54,10 +54,10 @@ class Year23Day13 : Day<List<LineBlock>>(::toLineBlocks) {
     private fun findSmudges(patterns: List<Pair<Int, String>>): List<List<Pair<Int, String>>> =
         patterns.flatMapIndexed { i, pattern ->
             patterns.filterIndexed { j, it -> j > i && distance(pattern.second, it.second) == 1 }
-                .flatMap {
+                .flatMap { [index, patternStr] ->
                     listOf(
-                        patterns.toMutableList().apply { this[i] = i to it.second },
-                        patterns.toMutableList().apply { this[it.first] = it.first to pattern.second }
+                        patterns.toMutableList().apply { this[i] = i to patternStr },
+                        patterns.toMutableList().apply { this[index] = index to pattern.second }
                     )
                 }
         }

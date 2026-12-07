@@ -25,8 +25,8 @@ class Year21Day12 : Day<List<String>>(::toLines) {
             1
         } else {
             paths.asSequence()
-                .filter { it.first == current || it.second == current }
-                .flatMap { setOf(it.first, it.second) }
+                .filter { [origin, destination] -> origin == current || destination == current }
+                .flatMap { [origin, destination] -> setOf(origin, destination) }
                 .filterNot { it == current || it == "start" }
                 .filterNot { filteringPredicate(it, visited + current) }
                 .sumOf { countPaths(it, paths, visited + current, filteringPredicate) }

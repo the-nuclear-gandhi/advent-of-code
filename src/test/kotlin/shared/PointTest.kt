@@ -14,16 +14,16 @@ class PointTest {
 
         @Test
         fun `should produce a point from a string with default delimiter`() {
-            val point = Point.fromString("1,2")
-            assertEquals(1, point.x)
-            assertEquals(2, point.y)
+            val (x, y) = Point.fromString("1,2")
+            assertEquals(1, x)
+            assertEquals(2, y)
         }
 
         @Test
         fun `should produce a point from a string with a custom delimiter`() {
-            val point = Point.fromString("1-2", "-")
-            assertEquals(1, point.x)
-            assertEquals(2, point.y)
+            val (x, y) = Point.fromString("1-2", "-")
+            assertEquals(1, x)
+            assertEquals(2, y)
         }
 
         @ParameterizedTest

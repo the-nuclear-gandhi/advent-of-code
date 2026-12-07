@@ -47,6 +47,6 @@ class Year15Day18(private val repetitions: Int = 100) : Day<List<String>>(::toLi
 
     private fun countNeighboursOn(lightMap: List<List<Boolean>>, x: Int, y: Int): Int = Point(x, y)
         .neighbours(true)
-        .filter { it.x in lightMap.indices && it.y in lightMap[0].indices }
-        .count { lightMap[it.x][it.y] }
+        .filter { (x, y) -> x in lightMap.indices && y in lightMap[0].indices }
+        .count { (x, y) -> lightMap[x][y] }
 }

@@ -31,10 +31,10 @@ class Year24Day4 : Day<List<String>>(::toLines) {
     }
 
     override fun part2(input: List<String>): Int = input.getAllCharacterCoordinates('A')
-        .count {
+        .count { (x, y) ->
             listOf(
-                PointRange(Point(it.x - 1, it.y - 1), Point(it.x + 1, it.y + 1)),
-                PointRange(Point(it.x + 1, it.y - 1), Point(it.x - 1, it.y + 1))
+                PointRange(Point(x - 1, y - 1), Point(x + 1, y + 1)),
+                PointRange(Point(x + 1, y - 1), Point(x - 1, y + 1))
             )
                 .map { range -> input.getStringByCoordinateRange(range) }
                 .all { s -> s.isPattern("MAS") }
@@ -52,7 +52,7 @@ class Year24Day4 : Day<List<String>>(::toLines) {
             .toSet()
 
     private fun List<String>.getStringByCoordinateRange(range: PointRange): String =
-        range.values.filter { it.x in this.indices && it.y in this[it.x].indices }
-            .map { this[it.x][it.y] }
+        range.values.filter { (x, y) -> x in this.indices && y in this[x].indices }
+            .map { (x, y) -> this[x][y] }
             .joinToString("")
 }

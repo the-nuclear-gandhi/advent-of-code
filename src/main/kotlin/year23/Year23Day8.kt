@@ -25,7 +25,7 @@ class Year23Day8 : Day<List<String>>(::toLines) {
                 val value = it.substringBefore("=").trim()
                 val connections = it.substringAfter("(").substringBefore(")")
                     .split(",")
-                    .map { token -> token.trim() }
+                    .map(String::trim)
                     .let { list -> list[0] to list[1] }
 
                 value to connections
@@ -40,10 +40,10 @@ class Year23Day8 : Day<List<String>>(::toLines) {
             var node = startingNode
             while (!endCondition(node)) {
                 val command = instructions[index % instructions.length]
-                val connections = connections.getValue(node)
+                val [leftNode, rightNode]= connections.getValue(node)
                 node = when (command) {
-                    'R' -> connections.second
-                    'L' -> connections.first
+                    'R' -> rightNode
+                    'L' -> leftNode
                     else -> throw RuntimeException("Unknown command")
                 }
                 index++

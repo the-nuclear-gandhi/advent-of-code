@@ -37,9 +37,9 @@ abstract class DayTest<INPUT, PART1, PART2>(
         testMethodName: String,
         testMethod: (INPUT) -> Any
     ): Collection<DynamicTest> =
-        testParameters.map {
-            dynamicTest("${instance.javaClass.simpleName}.$testMethodName() should return ${it.second}") {
-                assertEquals(it.second, testMethod(prepareInput(it.first)))
+        testParameters.map { [val input: String, val result: Any?] ->
+            dynamicTest("${instance.javaClass.simpleName}.$testMethodName() should return $result") {
+                assertEquals(result, testMethod(prepareInput(input)))
             }
         }
 

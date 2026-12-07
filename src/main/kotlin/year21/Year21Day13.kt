@@ -40,9 +40,9 @@ class Year21Day13 : Day<List<String>>(::toLines) {
     }
 
     private fun foldByInstruction(points: Set<Point>, instruction: Instruction): MutableSet<Point> {
-        val targetCoordinate: (Point) -> Int = { point -> point.x.takeIf { instruction.type == "x" } ?: point.y }
+        val targetCoordinate: (Point) -> Int = { (x, y) -> x.takeIf { instruction.type == "x" } ?: y }
         val pointProducer: (Int, Point) -> Point =
-            { n, point -> Point(n, point.y).takeIf { instruction.type == "x" } ?: Point(point.x, n) }
+            { n, (x, y) -> Point(n, y).takeIf { instruction.type == "x" } ?: Point(x, n) }
 
         val max = points.maxOf { targetCoordinate(it) }
         val newPoints = points.filter { targetCoordinate(it) < instruction.coordinate }

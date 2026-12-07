@@ -13,7 +13,7 @@ class Year23Day4 : Day<List<String>>(::toLines) {
 
     override fun part2(input: List<String>): Int = IntArray(input.size) { 1 }
         .apply {
-            parseInput(input).mapIndexed { index, [winning, received] ->
+            parseInput(input).forEachIndexed { index, [winning, received] ->
                 received.count { it in winning }
                     .let { index + 1..index + it }
                     .forEach { this[it] += this[index] }

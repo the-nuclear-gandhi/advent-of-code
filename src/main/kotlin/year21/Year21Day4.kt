@@ -6,13 +6,15 @@ import shared.toIntList
 
 class Year21Day4 : Day<String>(::noOp) {
 
-    override fun part1(input: String): Long = parseInput(input).gameStateAtFirstWinner().let {
-        calculateResult(it.first, it.second)
-    }
+    override fun part1(input: String): Long =
+        parseInput(input).gameStateAtFirstWinner().let { [board, lastDrawnNumber] ->
+            calculateResult(board, lastDrawnNumber)
+        }
 
-    override fun part2(input: String): Long = parseInput(input).gameStateAtLastWinner().let {
-        calculateResult(it.first, it.second)
-    }
+    override fun part2(input: String): Long =
+        parseInput(input).gameStateAtLastWinner().let { [board, lastDrawnNumber] ->
+            calculateResult(board, lastDrawnNumber)
+        }
 
     private fun parseInput(input: String): GameOfBingo {
         val lines = input.lines()

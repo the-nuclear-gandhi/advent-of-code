@@ -29,8 +29,8 @@ class Year16Day13(val target: Point = Point(31, 39)) : Day<Int>(::prepareInput) 
             val current = points.removeFirst()
             val distance = distances[current.x][current.y] + 1
 
-            current.neighbours().filter { it.x in map.indices && it.y in map[it.x].indices }
-                .filter { map[it.x][it.y] && distances[it.x][it.y] > distance }
+            current.neighbours().filter { (x, y) -> x in map.indices && y in map[x].indices }
+                .filter { (x, y) -> map[x][y] && distances[x][y] > distance }
                 .forEach {
                     distances[it.x][it.y] = distance
                     points += it

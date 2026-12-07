@@ -29,10 +29,10 @@ class Year20Day8 : Day<List<String>>(::toLines) {
 
         while (i !in visitedCommands && i in input.indices) {
             var nextCommand = i + 1
-            val command = input[i].split(" ").let { it[0] to it[1].toInt() }
-            when (command.first) {
-                "acc" -> acc += command.second
-                "jmp" -> nextCommand = i + command.second
+            val [command, argument] = input[i].split(" ").let { it[0] to it[1].toInt() }
+            when (command) {
+                "acc" -> acc += argument
+                "jmp" -> nextCommand = i + argument
             }
 
             visitedCommands += i

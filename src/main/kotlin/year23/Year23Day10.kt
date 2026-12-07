@@ -46,23 +46,23 @@ class Year23Day10 : Day<List<String>>(::toLines) {
 
     private fun connectedNeighbours(point: Point, map: List<String>): List<Point> =
         point.neighbours()
-            .filter { it.x in map.indices && it.y in map[it.x].indices }
-            .filterNot { map[it.x][it.y] == '.' }
-            .filter {
-                val value = map[it.x][it.y]
+            .filter { (x, y) -> x in map.indices && y in map[x].indices }
+            .filterNot { (x, y) -> map[x][y] == '.' }
+            .filter { (x, y) ->
+                val value = map[x][y]
 
                 when (map[point.x][point.y]) {
-                    'F' -> (value in southConnections && it.x > point.x) || (value in eastConnections && it.y > point.y)
-                    '|' -> (value in northConnections && it.x < point.x) || (value in southConnections && it.x > point.x)
-                    'L' -> (value in northConnections && it.x < point.x) || (value in eastConnections && it.y > point.y)
-                    '-' -> (value in westConnections && it.y < point.y) || (value in eastConnections && it.y > point.y)
-                    'J' -> (value in northConnections && it.x < point.x) || (value in westConnections && it.y < point.y)
-                    '7' -> (value in southConnections && it.x > point.x) || (value in westConnections && it.y < point.y)
+                    'F' -> (value in southConnections && x > point.x) || (value in eastConnections && y > point.y)
+                    '|' -> (value in northConnections && x < point.x) || (value in southConnections && x > point.x)
+                    'L' -> (value in northConnections && x < point.x) || (value in eastConnections && y > point.y)
+                    '-' -> (value in westConnections && y < point.y) || (value in eastConnections && y > point.y)
+                    'J' -> (value in northConnections && x < point.x) || (value in westConnections && y < point.y)
+                    '7' -> (value in southConnections && x > point.x) || (value in westConnections && y < point.y)
                     else -> when {
-                        it.x < point.x -> value in northConnections
-                        it.x > point.x -> value in southConnections
-                        it.y < point.y -> value in westConnections
-                        it.y > point.y -> value in eastConnections
+                        x < point.x -> value in northConnections
+                        x > point.x -> value in southConnections
+                        y < point.y -> value in westConnections
+                        y > point.y -> value in eastConnections
                         else -> false
                     }
                 }

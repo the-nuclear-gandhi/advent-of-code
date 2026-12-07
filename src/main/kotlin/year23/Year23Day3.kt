@@ -9,7 +9,7 @@ class Year23Day3 : Day<List<String>>(::toLines) {
     override fun part1(input: List<String>): Int = parseNumbers(input)
         .filter { number ->
             number.neighbours(input)
-                .map { input[it.x][it.y] }
+                .map { (x, y) -> input[x][y] }
                 .any { !(it == '.' || it.isDigit()) }
         }
         .sumOf { it.value }
@@ -18,7 +18,7 @@ class Year23Day3 : Day<List<String>>(::toLines) {
         .asSequence()
         .mapNotNull { number ->
             number.neighbours(input)
-                .firstOrNull { input[it.x][it.y] == '*' }
+                .firstOrNull { (x, y) -> input[x][y] == '*' }
                 ?.let { number to it }
         }
         .groupBy({ it.second }, { it.first })
@@ -51,5 +51,5 @@ class Year23Day3 : Day<List<String>>(::toLines) {
 
     private fun Number.neighbours(input: List<String>): List<Point> = this.points.flatMap { it.neighbours(true) }
         .toSet()
-        .filter { it.x in input.indices && it.y in input[0].indices }
+        .filter { (x, y) -> x in input.indices && y in input[0].indices }
 }

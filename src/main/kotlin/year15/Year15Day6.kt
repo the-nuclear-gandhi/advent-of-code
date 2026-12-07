@@ -21,11 +21,11 @@ class Year15Day6 : Day<List<String>>(::toLines) {
             input.forEach {
                 val tokens = it.split(" ")
 
-                val start = Point.fromString(tokens[tokens.size - 3])
-                val end = Point.fromString(tokens.last())
+                val [startX, startY] = Point.fromString(tokens[tokens.size - 3])
+                val [endX, endY] = Point.fromString(tokens.last())
 
-                for (x in start.x..end.x) {
-                    for (y in start.y..end.y) {
+                for (x in startX..endX) {
+                    for (y in startY..endY) {
                         this[x][y] = transform(it, this[x][y])
                     }
                 }

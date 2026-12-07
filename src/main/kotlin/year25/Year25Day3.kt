@@ -15,13 +15,13 @@ class Year25Day3 : Day<List<String>>(::toLines) {
         var index = 0
 
         while (length - number.length > 0) {
-            val maxDigit = input.mapIndexed { index, digit -> index to digit.digitToInt() }
+            val [position, value] = input.mapIndexed { index, digit -> index to digit.digitToInt() }
                 .sortedByDescending { it.second }
                 .filter { it.first >= index && input.length - it.first >= remainingDigits }
                 .maxBy { it.second }
 
-            number += maxDigit.second
-            index = maxDigit.first + 1
+            number += value
+            index = position + 1
             remainingDigits--
         }
 

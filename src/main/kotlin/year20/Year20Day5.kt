@@ -10,7 +10,7 @@ class Year20Day5 : Day<List<String>>(::toLines) {
     override fun part2(input: List<String>): Int = input.map { it.toSeatID() }
         .sorted()
         .zipWithNext()
-        .first { it.second - it.first > 1 }
+        .first { [n1, n2] -> n2 - n1 > 1 }
         .let { it.first + 1 }
 
     private fun String.toSeatID(): Int {
@@ -23,7 +23,7 @@ class Year20Day5 : Day<List<String>>(::toLines) {
             val id by lazy { row.first * 8 + column.first }
         }
 
-        this.map {
+        this.forEach {
             when (it) {
                 'F' -> seat.row = seat.row.lowerHalf()
                 'B' -> seat.row = seat.row.upperHalf()

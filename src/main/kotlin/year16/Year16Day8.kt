@@ -24,28 +24,28 @@ class Year16Day8 : Day<List<String>>(::toLines) {
             input.forEach {
                 when {
                     it.contains("row") -> {
-                        val parameters = extractRowOrColumnParameters(it)
-                        val newRow = shift(this[parameters.first], parameters.second)
-                        this[parameters.first] = newRow
+                        val [row, offset] = extractRowOrColumnParameters(it)
+                        val newRow = shift(this[row], offset)
+                        this[row] = newRow
                     }
 
                     it.contains("column") -> {
-                        val parameters = extractRowOrColumnParameters(it)
+                        val [column, offset] = extractRowOrColumnParameters(it)
                         val newColumn =
-                            shift(this.map { row -> row[parameters.first] }.toBooleanArray(), parameters.second)
+                            shift(this.map { row -> row[column] }.toBooleanArray(), offset)
                         this.indices.forEach { i ->
-                            this[i][parameters.first] = newColumn[i]
+                            this[i][column] = newColumn[i]
                         }
                     }
 
                     else -> {
-                        val parameters = it.split(" ")
+                        val [width, height] = it.split(" ")
                             .last()
                             .toIntList("x")
                             .run { first() to last() }
 
-                        (0..<parameters.second).forEach { x ->
-                            (0..<parameters.first).forEach { y ->
+                        (0..<width).forEach { x ->
+                            (0..<height).forEach { y ->
                                 this[x][y] = true
                             }
                         }

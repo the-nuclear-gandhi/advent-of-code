@@ -27,9 +27,9 @@ class Year23Day11 : Day<List<String>>(::toLines) {
             val xShift = emptyRowIndices.count { x -> x < it.x } * (expansionFactor - 1)
             val yShift = emptyColumnIndices.count { y -> y < it.y } * (expansionFactor - 1)
             it to Point(it.x + xShift, it.y + yShift)
-        }.forEach {
-            galaxies += it.second
-            galaxies -= it.first
+        }.forEach { [originalPosition, shiftedPosition] ->
+            galaxies += shiftedPosition
+            galaxies -= originalPosition
         }
 
         return galaxies.indices.sumOf {

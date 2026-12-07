@@ -37,7 +37,9 @@ class Year16Day14 : Day<String>(::trimming) {
             keyCandidates.filter { i - it.first > 1000 }
                 .map { candidate ->
                     candidate.apply {
-                        keyConfirmations.firstOrNull { it.first - candidate.first in 1..1000 && it.second == candidate.second }
+                        keyConfirmations.firstOrNull { [index, hashValue] ->
+                            index - candidate.first in 1..1000 && hashValue == candidate.second
+                        }
                             ?.let {
                                 foundKeys++
                                 lastKeyIndex = candidate.first

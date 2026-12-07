@@ -23,13 +23,13 @@ class Year22Day15(private val targetRow: Int = 2_000_000, private val searchZone
         .map { SensorBeaconPair(it[0], it[1]) }
 
     override fun part2(input: List<String>): Long = inputToSensorBeaconPairs(input).let { sensorBeaconPairs ->
-        sensorBeaconPairs.flatMap {
-            val distance = it.sensor.manhattanDistance(it.beacon) + 1
+        sensorBeaconPairs.flatMap { (sensor, beacon) ->
+            val distance = sensor.manhattanDistance(beacon) + 1
             val cornerPoints = listOf(
-                Point(it.sensor.x, it.sensor.y - distance),
-                Point(it.sensor.x - distance, it.sensor.y),
-                Point(it.sensor.x, it.sensor.y + distance),
-                Point(it.sensor.x + distance, it.sensor.y)
+                Point(sensor.x, sensor.y - distance),
+                Point(sensor.x - distance, sensor.y),
+                Point(sensor.x, sensor.y + distance),
+                Point(sensor.x + distance, sensor.y)
             )
 
             cornerPoints.zipWithNext().map { [p1, p2] -> PointRange(p1, p2) }
@@ -38,12 +38,12 @@ class Year22Day15(private val targetRow: Int = 2_000_000, private val searchZone
         }
             .flatMap { it.values }
             .filter {
-                sensorBeaconPairs.none { pair ->
-                    it.manhattanDistance(pair.sensor) <= pair.sensor.manhattanDistance(pair.beacon)
+                sensorBeaconPairs.none { (sensor, beacon) ->
+                    it.manhattanDistance(sensor) <= sensor.manhattanDistance(beacon)
                 }
             }
-            .first { it.x in 0..searchZoneSize && it.y in 0..searchZoneSize }
-            .let { it.x * 4_000_000L + it.y }
+            .first { (x, y) -> x in 0..searchZoneSize && y in 0..searchZoneSize }
+            .let { (x, y) -> x * 4_000_000L + y }
     }
 
     private data class SensorBeaconPair(val sensor: Point, val beacon: Point) {

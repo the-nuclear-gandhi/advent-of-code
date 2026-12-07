@@ -41,8 +41,8 @@ class Year20Day11 : Day<List<String>>(::toLines) {
     }
 
     private fun Point.countOccupiedNeighbours(map: List<String>): Int = this.neighbours(true)
-        .filter { it.x in map.indices && it.y in map[x].indices }
-        .count { map[it.x][it.y] == '#' }
+        .filter { (x, y) -> x in map.indices && y in map[x].indices }
+        .count { (x, y) -> map[x][y] == '#' }
 
     private fun Point.countVisibleOccupiedSeats(map: List<String>): Int = listOf(
         Pair(-1, -1), Pair(-1, 0), Pair(-1, 1),
