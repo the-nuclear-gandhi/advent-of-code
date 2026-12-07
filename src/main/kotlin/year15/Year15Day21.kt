@@ -48,19 +48,21 @@ class Year15Day21 : Day<List<String>>(::toLines) {
             }
 
         return weapons.flatMap {
-            ringCombinations.map { equippedRings ->
-                gameResult(Player(100, it, rings = equippedRings), boss)
-            }
-                .toMutableList() +
+            buildList {
+                addAll(ringCombinations.map { equippedRings ->
+                    gameResult(Player(100, it, rings = equippedRings), boss)
+                })
 
-                gameResult(Player(100, it), boss) +
+                add(gameResult(Player(100, it), boss))
 
-                armor.flatMap { equippedArmor ->
+                armor.flatMapTo(this) { equippedArmor ->
                     ringCombinations.map { equippedRings ->
                         gameResult(Player(100, it, equippedArmor, equippedRings), boss)
-                    }
-                        .toMutableList() + gameResult(Player(100, it, equippedArmor), boss)
+                    }.toMutableList() +
+
+                        gameResult(Player(100, it, equippedArmor), boss)
                 }
+            }
         }
     }
 
