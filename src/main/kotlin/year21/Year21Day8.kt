@@ -16,7 +16,7 @@ class Year21Day8 : Day<List<String>>(::toLines) {
 
             patterns to numbers
         }
-            .sumOf { (patterns, numbers) ->
+            .sumOf { [patterns, numbers] ->
                 val segments = mutableMapOf<Int, Set<Char>>()
 
                 segments[1] = patterns.first { it.length == 2 }.toSet()

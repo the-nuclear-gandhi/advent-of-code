@@ -25,7 +25,7 @@ class Year15Day9 : Day<List<String>>(::toLines) {
                 val distance = it.substringAfter("=").trim()
 
                 listOf(origin, destination, distance)
-            }.forEach { (origin, destination, distance) ->
+            }.forEach { [origin, destination, distance] ->
                 val indexOfOrigin = locations.indexOf(origin)
                 val indexOfDestination = locations.indexOf(destination)
 

@@ -14,7 +14,7 @@ class Year24Day2 : Day<List<String>>(::toLines) {
         .count { isSafeOrCanBeMadeSafe(it) }
 
     private fun List<Pair<Int, Int>>.isSafePerDefault(): Boolean =
-        this.all { (a, b) -> inSafeDistance(a, b) } && this.map { (a, b) -> direction(a, b) }.toSet().size == 1
+        this.all { [a, b] -> inSafeDistance(a, b) } && this.map { [a, b] -> direction(a, b) }.toSet().size == 1
 
     private fun isSafeOrCanBeMadeSafe(list: List<Int>): Boolean {
         val listOfPairs = list.zipWithNext()
@@ -22,11 +22,11 @@ class Year24Day2 : Day<List<String>>(::toLines) {
             return true
         }
 
-        val anomalyPairIndices = listOfPairs.filter { (a, b) -> !inSafeDistance(a, b) }
+        val anomalyPairIndices = listOfPairs.filter { [a, b] -> !inSafeDistance(a, b) }
             .map { listOfPairs.indexOf(it) }
             .toMutableSet()
 
-        val signs = listOfPairs.map { (a, b) -> direction(a, b) }
+        val signs = listOfPairs.map { [a, b] -> direction(a, b) }
         val signGroups = signs.filterNot { it == 0 }.groupBy { it }
         if (signGroups.size > 1) {
             val anomalySign = signGroups.minBy { it.value.size }.key

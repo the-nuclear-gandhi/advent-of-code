@@ -8,13 +8,13 @@ import kotlin.math.sqrt
 
 class Year25Day8(val connections: Int = 1000) : Day<List<String>>(::toLines) {
 
-    override fun part1(input: List<String>): Long = parseInput(input).let { (points, distances) ->
+    override fun part1(input: List<String>): Long = parseInput(input).let { [points, distances] ->
         var connectionGroupId = 0
 
         distances.entries.sortedBy { it.value }
             .take(connections)
             .map { it.key }
-            .forEach { (i, j) -> connectionGroupId = createConnection(points, connectionGroupId, i, j) }
+            .forEach { [i, j] -> connectionGroupId = createConnection(points, connectionGroupId, i, j) }
 
         points.groupBy { it.connectionGroup }
             .mapNotNull { entry -> entry.value.size.toLong().takeIf { entry.key != -1 } }
@@ -23,7 +23,7 @@ class Year25Day8(val connections: Int = 1000) : Day<List<String>>(::toLines) {
             .reduce(Long::times)
     }
 
-    override fun part2(input: List<String>): Long = parseInput(input).let { (points, distances) ->
+    override fun part2(input: List<String>): Long = parseInput(input).let { [points, distances] ->
         var connectionGroupId = 0
 
         var key: Pair<Int, Int>? = null
@@ -33,7 +33,7 @@ class Year25Day8(val connections: Int = 1000) : Day<List<String>>(::toLines) {
             connectionGroupId = createConnection(points, connectionGroupId, key.first, key.second)
         }
 
-        key?.let { (i, j) -> points[i].x.toLong() * points[j].x } ?: throw RuntimeException("No solution found")
+        key?.let { [i, j] -> points[i].x.toLong() * points[j].x } ?: throw RuntimeException("No solution found")
     }
 
     private fun parseInput(input: List<String>): Pair<List<Point3D>, Map<Pair<Int, Int>, Double>> =

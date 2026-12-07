@@ -19,12 +19,13 @@ class Year15Day14(private val time: Int = 2503) : Day<List<String>>(::toLines) {
                         }
                     }
                 }
+
             }
         }.max()
     }
 
     private fun inputToDeerList(input: List<String>): List<Deer> = input.map { it.toIntList() }
-        .map { (speed, flyingTime, restingTime) -> Deer(speed, flyingTime, restingTime) }
+        .map { [speed, flyingTime, restingTime] -> Deer(speed, flyingTime, restingTime) }
 
     private fun distanceAtTime(time: Int, deer: Deer): Int {
         val totalPeriods = time / (deer.flyingTime + deer.restingTime)

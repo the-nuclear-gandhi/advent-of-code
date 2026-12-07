@@ -7,14 +7,14 @@ import kotlin.math.sign
 
 class Year25Day1 : Day<List<String>>(::toLines) {
 
-    override fun part1(input: List<String>): Int = parseInput(input).fold(50 to 0) { (acc, times), change ->
+    override fun part1(input: List<String>): Int = parseInput(input).fold(50 to 0) { [acc, times], change ->
         val value = acc + change
         val zeroes = (times + 1).takeIf { value % 100 == 0 } ?: times
 
         value to zeroes
     }.second
 
-    override fun part2(input: List<String>): Int = parseInput(input).fold(50 to 0) { (acc, times), change ->
+    override fun part2(input: List<String>): Int = parseInput(input).fold(50 to 0) { [acc, times], change ->
         var zeroes = times + abs(change) / 100
         val modChange = change % 100
 

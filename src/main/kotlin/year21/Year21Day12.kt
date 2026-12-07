@@ -42,5 +42,5 @@ class Year21Day12 : Day<List<String>>(::toLines) {
 
     private fun anySmallCaveVisitedTwice(visitedCaves: List<String>): Boolean = visitedCaves.filter { isSmallCave(it) }
         .groupBy { it }
-        .any { (_, value) -> value.size > 1 }
+        .any { [_, value] -> value.size > 1 }
 }

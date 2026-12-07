@@ -12,7 +12,7 @@ class Year23Day6 : Day<List<String>>(::toLines) {
 
         times.mapIndexed { index, time -> time to distances[index] }
     }
-        .map { (time, distance) -> countWaysToWin(time, distance) }
+        .map { [time, distance] -> countWaysToWin(time, distance) }
         .reduce { acc, i -> i * acc }
 
     override fun part2(input: List<String>): Long = input.map {

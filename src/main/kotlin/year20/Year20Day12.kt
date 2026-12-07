@@ -14,7 +14,7 @@ class Year20Day12 : Day<List<String>>(::toLines) {
         var direction = RIGHT
         val directions = Direction.entries
 
-        inputToInstructions(input).forEach { (command, value) ->
+        inputToInstructions(input).forEach { [command, value] ->
             when (command) {
                 'N', 'S', 'E', 'W' -> position = move(position, Direction.of(command), value)
                 'F' -> position = move(position, direction, value)
@@ -47,7 +47,7 @@ class Year20Day12 : Day<List<String>>(::toLines) {
         var position = Point(0, 0)
         var waypointPosition = Point(10, 1)
 
-        inputToInstructions(input).forEach { (command, value) ->
+        inputToInstructions(input).forEach { [command, value] ->
             when (command) {
                 'N', 'S', 'E', 'W' -> waypointPosition = move(waypointPosition, Direction.of(command), value)
                 'F' -> position =

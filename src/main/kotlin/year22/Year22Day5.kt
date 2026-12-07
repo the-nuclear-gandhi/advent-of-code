@@ -7,11 +7,11 @@ import shared.toIntList
 
 class Year22Day5 : Day<List<LineBlock>>(::toLineBlocks) {
 
-    override fun part1(input: List<LineBlock>): String = input.let { (initialState, instructions) ->
+    override fun part1(input: List<LineBlock>): String = input.let { [initialState, instructions] ->
         simulate(parseInitialState(initialState), instructions) { it.reversed() }
     }
 
-    override fun part2(input: List<LineBlock>): String = input.let { (initialState, instructions) ->
+    override fun part2(input: List<LineBlock>): String = input.let { [initialState, instructions] ->
         simulate(parseInitialState(initialState), instructions) { it }
     }
 
@@ -43,7 +43,7 @@ class Year22Day5 : Day<List<LineBlock>>(::toLineBlocks) {
     ): String =
         instructions.flatMap { it.toIntList(" ") }
             .chunked(3)
-            .map { (count, from, to) ->
+            .map { [count, from, to] ->
                 run {
                     state[to - 1] += containerOrderingRule(state[from - 1].takeLast(count))
                     state[from - 1] = state[from - 1].dropLast(count).toMutableList()

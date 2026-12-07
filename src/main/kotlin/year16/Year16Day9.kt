@@ -71,7 +71,7 @@ class Year16Day9 : Day<String>(::trimming) {
         }
 
         override fun length(): Int {
-            val (length, times) = content.substringAfter("(")
+            val [length, times] = content.substringAfter("(")
                 .substringBefore(")")
                 .toIntList("x")
 

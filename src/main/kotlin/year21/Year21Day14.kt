@@ -14,18 +14,18 @@ class Year21Day14 : Day<List<String>>(::toLines) {
         val template = input[0]
         val mappings = input.subList(1, input.size)
             .map { it.split("->").map { token -> token.trim() } }
-            .associate { (key, insert) -> key to listOf("${key[0]}${insert}", "${insert}${key[1]}") }
+            .associate { [key, insert] -> key to listOf("${key[0]}${insert}", "${insert}${key[1]}") }
 
         var counts = template.windowed(2)
             .groupBy { it }
-            .map { (key, occurrences) -> key to occurrences.size.toLong() }
+            .map { [key, occurrences] -> key to occurrences.size.toLong() }
             .toMap()
 
         repeat(times) {
             counts = mappings.flatMap { (key, value) -> listOf(key to value.first(), key to value.last()) }
-                .map { (key, product) -> product to (counts[key] ?: 0L) }
+                .map { [key, product] -> product to (counts[key] ?: 0L) }
                 .groupBy { it.first }
-                .map { (product, groups) -> product to groups.sumOf { (_, count) -> count } }
+                .map { [product, groups] -> product to groups.sumOf { [_, count] -> count } }
                 .toMap()
         }
 

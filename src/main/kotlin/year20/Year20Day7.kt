@@ -6,12 +6,12 @@ import core.InputConverter.Companion.toLines
 class Year20Day7 : Day<List<String>>(::toLines) {
 
     override fun part1(input: List<String>): Int = inputToBagMap(input).run {
-        val containers = this.entries.filter { (_, value) -> value.any { it.second == "shiny gold" } }
+        val containers = this.entries.filter { [_, value] -> value.any { it.second == "shiny gold" } }
             .map { it.key }
             .toMutableSet()
 
         do {
-            val addedContainers = this.entries.filter { (_, value) -> value.any { it.second in containers } }
+            val addedContainers = this.entries.filter { [_, value] -> value.any { it.second in containers } }
                 .map { it.key }
                 .count { containers.add(it) }
         } while (addedContainers > 0)
@@ -44,6 +44,6 @@ class Year20Day7 : Day<List<String>>(::toLines) {
 
     private fun getBagCount(key: String, bagMap: Map<String, List<Pair<Int, String>>>): Int =
         bagMap[key]?.let { list ->
-            list.sumOf { (count, type) -> count + count * getBagCount(type, bagMap) }
+            list.sumOf { [count, type] -> count + count * getBagCount(type, bagMap) }
         } ?: 0
 }

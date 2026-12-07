@@ -6,11 +6,11 @@ import shared.Point
 
 class Year21Day13 : Day<List<String>>(::toLines) {
 
-    override fun part1(input: List<String>): Int = parseInput(input).let { (points, instructions) ->
+    override fun part1(input: List<String>): Int = parseInput(input).let { [points, instructions] ->
         foldByInstruction(points, instructions.first()).size
     }
 
-    override fun part2(input: List<String>): Unit = parseInput(input).let { (points, instructions) ->
+    override fun part2(input: List<String>): Unit = parseInput(input).let { [points, instructions] ->
         val newPoints =
             instructions.fold(points) { acc, instruction -> foldByInstruction(acc, instruction) }
 
@@ -34,7 +34,7 @@ class Year21Day13 : Day<List<String>>(::toLines) {
 
         val instructions = input.subList(input.indexOf(firstInstructionLine), input.size)
             .map { it.substringAfter("along").trim().split("=") }
-            .map { (type, coordinate) -> Instruction(type, coordinate.toInt()) }
+            .map { [type, coordinate] -> Instruction(type, coordinate.toInt()) }
 
         return points to instructions
     }

@@ -42,7 +42,7 @@ class Year23Day15 : Day<String>(::noOp) {
         boxes
     }
         .filter { it.value.isNotEmpty() }
-        .map { (k, v) -> v.mapIndexed { index, s -> (k + 1) * (index + 1) * s.last().digitToInt() }.sum() }
+        .map { (key, value) -> value.mapIndexed { index, s -> (key + 1) * (index + 1) * s.last().digitToInt() }.sum() }
         .sum()
 
 

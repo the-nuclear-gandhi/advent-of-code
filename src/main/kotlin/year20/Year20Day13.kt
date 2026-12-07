@@ -5,7 +5,7 @@ import core.InputConverter.Companion.toLines
 
 class Year20Day13 : Day<List<String>>(::toLines) {
 
-    override fun part1(input: List<String>): Int = parseInput(input).let { (targetTime, buses) ->
+    override fun part1(input: List<String>): Int = parseInput(input).let { [targetTime, buses] ->
         buses.filterNotNull()
             .associateWith { it * (targetTime / it + 1) - targetTime }
             .entries
@@ -13,7 +13,7 @@ class Year20Day13 : Day<List<String>>(::toLines) {
             .let { it.key * it.value }
     }
 
-    override fun part2(input: List<String>): Long = parseInput(input).let { (_, buses) ->
+    override fun part2(input: List<String>): Long = parseInput(input).let { [_, buses] ->
         val busesByIndex = buses.indices.filter { buses[it] != null }.zip(buses.filterNotNull())
 
         var time = 0L

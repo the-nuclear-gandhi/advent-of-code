@@ -10,7 +10,7 @@ import shared.PointRange
 
 class Year24Day15 : Day<List<LineBlock>>(::toLineBlocks) {
 
-    override fun part1(input: List<LineBlock>): Int = input.let { (initialMap, instructions) ->
+    override fun part1(input: List<LineBlock>): Int = input.let { [initialMap, instructions] ->
         val map = initialMap.map { it.toCharArray() }.toTypedArray()
 
         var robotPosition = findRobotPosition(map)
@@ -58,7 +58,7 @@ class Year24Day15 : Day<List<LineBlock>>(::toLineBlocks) {
         return endPoint.takeIf { map[it.x][it.y] == '.' }
     }
 
-    override fun part2(input: List<LineBlock>): Int = input.let { (initialMap, instructions) ->
+    override fun part2(input: List<LineBlock>): Int = input.let { [initialMap, instructions] ->
         var map = convertMap(initialMap)
         var robotPosition = findRobotPosition(map)
 

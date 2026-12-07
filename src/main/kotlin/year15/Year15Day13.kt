@@ -25,7 +25,7 @@ class Year15Day13 : Day<List<String>>(::toLines) {
         input.map {
             it.split(" ").let { tokens -> listOf(tokens[0], tokens[2], tokens[3], tokens.last().removeSuffix(".")) }
         }
-            .forEach { (fromPerson, change, amount, toPerson) ->
+            .forEach { [fromPerson, change, amount, toPerson] ->
                 val fromPersonIndex = people.indexOf(fromPerson)
                 val toPersonIndex = people.indexOf(toPerson)
 

@@ -71,7 +71,7 @@ class Year24Day9 : Day<String>(::trimming) {
 
         fun moveFiles() {
             var fileId = state.last { it != 0 }
-            val (spaceIndices, spaceLengths) = calculateSpaces()
+            val [spaceIndices, spaceLengths] = calculateSpaces()
 
             while (fileId > 0) {
                 val fileIndex = state.indexOf(fileId)

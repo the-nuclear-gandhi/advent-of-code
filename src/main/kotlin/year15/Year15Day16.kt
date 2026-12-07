@@ -42,7 +42,7 @@ class Year15Day16 : Day<List<String>>(::toLines) {
         val id = it.substringAfter(" ").substringBefore(":").toInt()
         val auntSue = it.substringAfter(":").trim()
             .split(",")
-            .associate { token -> token.split(":").let { (key, value) -> key.trim() to value.trim().toInt() } }
+            .associate { token -> token.split(":").let { [key, value] -> key.trim() to value.trim().toInt() } }
         id to auntSue
     }
 }

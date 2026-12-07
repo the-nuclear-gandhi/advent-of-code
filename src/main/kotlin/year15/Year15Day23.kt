@@ -14,7 +14,7 @@ class Year15Day23 : Day<List<String>>(::toLines) {
             .run {
                 var i = 0
                 while (i < this.size) {
-                    this[i].let { (command, address) ->
+                    this[i].let { [command, address] ->
                         when (command) {
                             "hlf" -> registers.computeIfPresent(address) { _, v -> v / 2 }.also { i++ }
                             "tpl" -> registers.computeIfPresent(address) { _, v -> v * 3 }.also { i++ }

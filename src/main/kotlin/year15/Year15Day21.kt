@@ -38,7 +38,7 @@ class Year15Day21 : Day<List<String>>(::toLines) {
         val boss = input.map {
             it.substringAfter(":").trim().toInt()
         }
-            .let { (hitPoints, damage, armor) -> Boss(hitPoints, damage, armor) }
+            .let { [hitPoints, damage, armor] -> Boss(hitPoints, damage, armor) }
 
         val ringCombinations = rings.map { listOf(it) }.toMutableList() +
             rings.flatMapIndexed { index, item ->

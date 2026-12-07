@@ -15,7 +15,7 @@ class Year20Day2 : Day<List<String>>(::toLines) {
     private data class PasswordPolicy(val times: IntRange, val letter: Char, val password: String) {
         companion object {
             fun fromString(s: String): PasswordPolicy = s.split(" ")
-                .let { (entries, letter, password) ->
+                .let { [entries, letter, password] ->
                     val times = entries.toIntList("-")
                     PasswordPolicy(times[0]..times.last(), letter[0], password)
                 }

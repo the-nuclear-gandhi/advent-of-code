@@ -5,11 +5,11 @@ import core.InputConverter.Companion.toLines
 
 class Year22Day4 : Day<List<String>>(::toLines) {
 
-    override fun part1(input: List<String>): Int = parseRangePairs(input).count { (firstRange, secondRange) ->
+    override fun part1(input: List<String>): Int = parseRangePairs(input).count { [firstRange, secondRange] ->
         firstRange in secondRange || secondRange in firstRange
     }
 
-    override fun part2(input: List<String>): Int = parseRangePairs(input).count { (firstRange, secondRange) ->
+    override fun part2(input: List<String>): Int = parseRangePairs(input).count { [firstRange, secondRange] ->
         firstRange overlaps secondRange
     }
 

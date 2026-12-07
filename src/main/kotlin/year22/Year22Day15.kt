@@ -32,7 +32,7 @@ class Year22Day15(private val targetRow: Int = 2_000_000, private val searchZone
                 Point(it.sensor.x + distance, it.sensor.y)
             )
 
-            cornerPoints.zipWithNext().map { (p1, p2) -> PointRange(p1, p2) }
+            cornerPoints.zipWithNext().map { [p1, p2] -> PointRange(p1, p2) }
                 .toMutableList()
                 .apply { this += PointRange(cornerPoints.last(), cornerPoints[0]) }
         }

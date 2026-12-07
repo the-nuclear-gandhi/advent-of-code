@@ -35,8 +35,8 @@ class Year23Day13 : Day<List<LineBlock>>(::toLineBlocks) {
 
     private fun perfectSymmetryIndices(patterns: List<Pair<Int, String>>): List<Pair<Int, Int>> =
         patterns.zipWithNext().filter { it.first.second == it.second.second }
-            .map { (p1, p2) -> p1.first to p2.first }
-            .filter { (left, right) ->
+            .map { [p1, p2] -> p1.first to p2.first }
+            .filter { [left, right] ->
                 var counter = 0
                 var perfectlySymmetrical = true
                 while (left - counter in patterns.indices && right + counter in patterns.indices) {

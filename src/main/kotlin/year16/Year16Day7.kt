@@ -6,12 +6,12 @@ import core.InputConverter.Companion.toLines
 class Year16Day7 : Day<List<String>>(::toLines) {
 
     override fun part1(input: List<String>): Int = input.map { it.tokenize() }
-        .count { (outside, inside) ->
+        .count { [outside, inside] ->
             inside.none { it.containsTargetSequence() } && outside.any { it.containsTargetSequence() }
         }
 
     override fun part2(input: List<String>): Int = input.map { it.tokenize() }
-        .count { (outside, inside) ->
+        .count { [outside, inside] ->
             outside.flatMap { it.windowed(3) }
                 .filter { it[0] == it[2] && it[0] != it[1] }
                 .any {
